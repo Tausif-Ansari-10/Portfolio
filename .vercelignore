@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env*
+!.env.example
+.next
+.npm-cache
+.turbo
+coverage
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tsconfig.tsbuildinfo

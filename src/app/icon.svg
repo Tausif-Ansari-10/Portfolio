@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="icon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#050508" />
+  <rect
+    x="10"
+    y="10"
+    width="108"
+    height="108"
+    rx="24"
+    fill="none"
+    stroke="rgba(255,255,255,0.08)"
+  />
+  <path
+    d="M31 50.5 50.5 31h17L48 50.5 67.5 70H50.5ZM96.5 50.5 77 31H60l19.5 19.5L60 70h17Z"
+    fill="url(#icon-gradient)"
+  />
+  <path
+    d="M49 92h29"
+    stroke="url(#icon-gradient)"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+</svg>
