@@ -7,7 +7,7 @@ export const size = {
   height: 630,
 };
 export const contentType = 'image/png';
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 export default function OpenGraphImage() {
   return new ImageResponse(

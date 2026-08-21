@@ -24,9 +24,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   };
 
   const sizes = {
-    sm: 'px-5 py-2.5 text-xs',
-    md: 'px-8 py-4 text-sm',
-    lg: 'px-12 py-5.5 text-base',
+    sm: 'px-4 py-2 text-xs',
+    md: 'px-7 py-3.5 text-sm',
+    lg: 'px-10 py-4.5 text-base',
   };
 
   return (
@@ -60,12 +60,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
       )}
       
       {isLoading ? (
-        <LuLoader className="mr-3 h-4 w-4 animate-spin text-inherit opacity-70" />
+        <LuLoader className="mr-2 h-4 w-4 animate-spin text-inherit opacity-70" />
       ) : null}
 
       <span className={cn(
-        "relative z-10 flex items-center gap-3 transition-transform duration-500",
-        !isLoading && "group-hover:scale-110"
+        "relative z-10 inline-flex items-center justify-center gap-1.5 leading-none transition-transform duration-300",
+        !isLoading && "group-hover:scale-[1.02]"
       )}>
         {children}
       </span>

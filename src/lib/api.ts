@@ -3,11 +3,30 @@ interface ErrorPayload {
   message?: string;
 }
 
-interface ViewsResponse {
+export interface ViewsResponse {
   views: number;
   success?: boolean;
   newVisit?: boolean;
+  source?: 'upstash' | 'fallback' | 'development_no_increment';
   message?: string;
+}
+
+function getClientVisitorId(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    const existing = localStorage.getItem('portfolio_vid');
+    if (existing && existing.length > 8) {
+      return existing;
+    }
+    const newId =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `vid_${Date.now()}_${Math.random().toString(36).substring(2, 10)}`;
+    localStorage.setItem('portfolio_vid', newId);
+    return newId;
+  } catch {
+    return '';
+  }
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -42,12 +61,24 @@ export function submitContact(data: {
   });
 }
 
-export function incrementViews() {
-  return request<ViewsResponse>('/api/views/increment', {
-    method: 'POST',
-  });
+export async function incrementViews(force = false): Promise<ViewsResponse> {
+  try {
+    const url = force ? '/api/views/increment?force=true' : '/api/views/increment';
+    const visitorId = getClientVisitorId();
+    return await request<ViewsResponse>(url, {
+      method: 'POST',
+      body: JSON.stringify({ visitorId }),
+    });
+  } catch (error) {
+    console.warn('[API] incrementViews failed, falling back to GET /api/views:', error);
+    return getViews();
+  }
 }
 
-export function getViews() {
-  return request<ViewsResponse>('/api/views');
+export async function getViews(): Promise<ViewsResponse> {
+  try {
+    return await request<ViewsResponse>('/api/views');
+  } catch {
+    return { views: 0, success: true, source: 'fallback' };
+  }
 }

@@ -1,7 +1,29 @@
 import type { Metadata, Viewport } from 'next';
+import { Syne, Inter, JetBrains_Mono } from 'next/font/google';
 import '../styles/globals.css';
 import AppProviders from '@/components/providers/AppProviders';
 import { absoluteUrl, siteConfig } from '@/lib/site';
+
+const syne = Syne({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-syne',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-code',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -72,7 +94,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className="scroll-smooth">
+    <html
+      lang="en-IN"
+      className={`${syne.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
       <body className="bg-midnight-black font-inter text-white antialiased selection:bg-cyan-500/30 selection:text-cyan-200 md:cursor-none">
         <AppProviders>{children}</AppProviders>
       </body>

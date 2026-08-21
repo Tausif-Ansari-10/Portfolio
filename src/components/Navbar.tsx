@@ -132,13 +132,13 @@ export default function Navbar() {
               <div className="hidden lg:flex items-center ml-4 pl-4 border-l border-white/15">
                 <Button
                   size="sm"
-                  className="rounded-full"
+                  className="rounded-full font-bold"
                   onClick={() => setResumeModalOpen(true)}
                 >
-                  <span>Resume</span>
+                  <span className="leading-none font-syne">Resume</span>
                   <LuArrowUpRight
                     size={14}
-                    className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </Button>
               </div>
@@ -183,10 +183,10 @@ export default function Navbar() {
                         setResumeModalOpen(true);
                         setMobileMenuOpen(false);
                       }}
-                      className="text-left py-4 text-md font-medium font-syne uppercase border-b border-white/10 text-cyan-400 flex items-center justify-between"
+                      className="text-left py-4 text-md font-medium font-syne uppercase border-b border-white/10 text-cyan-400 flex items-center justify-between transition-colors hover:text-white"
                     >
-                      <span>Resume</span>
-                      <LuArrowUpRight size={20} />
+                      <span className="leading-none">Resume</span>
+                      <LuArrowUpRight size={18} className="shrink-0" />
                     </button>
                   )}
                 </div>

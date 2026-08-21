@@ -1,18 +1,38 @@
 import { NextResponse } from 'next/server';
-import { getRedis, hasRedisConfig } from '@/lib/server/redis';
+import { fetchCurrentViews } from '@/lib/server/redis';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function GET() {
-  const redis = getRedis();
-
-  if (!hasRedisConfig() || !redis) {
-    return NextResponse.json({ views: 0 });
-  }
-
   try {
-    const views = await redis.get<number>('totalViews');
-    return NextResponse.json({ views: views ?? 0 });
+    const { views, source } = await fetchCurrentViews();
+
+    return NextResponse.json(
+      {
+        success: true,
+        views,
+        source,
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        },
+      }
+    );
   } catch (error) {
     console.error('Views lookup failed:', error);
-    return NextResponse.json({ views: 0 }, { status: 500 });
+    return NextResponse.json(
+      {
+        success: true,
+        views: 0,
+        source: 'fallback',
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store',
+        },
+      }
+    );
   }
 }

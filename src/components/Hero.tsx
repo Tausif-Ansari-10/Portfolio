@@ -12,8 +12,24 @@ import Button from './ui/Button';
 
 const tagAnimationSequence = portfolioData.taglines.flatMap((label) => [label, 2000]);
 
+function getInitialCachedViews(): number | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const cached = localStorage.getItem('portfolio_cached_views');
+    if (cached) {
+      const parsed = parseInt(cached, 10);
+      if (!isNaN(parsed) && parsed > 0) {
+        return parsed;
+      }
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  return null;
+}
+
 export default function Hero() {
-  const [viewCount, setViewCount] = useState<number | null>(null);
+  const [viewCount, setViewCount] = useState<number | null>(getInitialCachedViews);
   const [isMobile, setIsMobile] = useState(false);
 
   const glowX = useMotionValue(0);
@@ -43,23 +59,71 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    const fetchViews = async () => {
+    let isMounted = true;
+
+    // 1. Initial visit registration
+    const runIncrement = async () => {
       try {
         const result = await incrementViews();
-        setViewCount(result.views ?? 0);
+        if (isMounted && typeof result.views === 'number' && result.views > 0) {
+          setViewCount(result.views);
+          try {
+            localStorage.setItem('portfolio_cached_views', String(result.views));
+          } catch {
+            // Ignore storage restrictions
+          }
+        }
       } catch (error) {
         console.error('Failed to increment views:', error);
-
-        try {
-          const result = await getViews();
-          setViewCount(result.views ?? 0);
-        } catch (fallbackError) {
-          console.error('Failed to read views:', fallbackError);
-        }
       }
     };
 
-    fetchViews();
+    // 2. Real-time Live Sync Polling
+    const syncLatestViews = async () => {
+      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') {
+        return;
+      }
+      try {
+        const result = await getViews();
+        if (isMounted && typeof result.views === 'number' && result.views > 0) {
+          setViewCount((prev) => {
+            if (prev !== result.views) {
+              try {
+                localStorage.setItem('portfolio_cached_views', String(result.views));
+              } catch {
+                // Ignore storage restrictions
+              }
+              return result.views;
+            }
+            return prev;
+          });
+        }
+      } catch {
+        // Ignore background polling errors
+      }
+    };
+
+    runIncrement();
+
+    // Poll every 8 seconds for real-time live updates when page is visible
+    const interval = setInterval(syncLatestViews, 8000);
+
+    // Sync immediately when tab becomes visible or gains focus
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncLatestViews();
+      }
+    };
+
+    window.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('focus', syncLatestViews);
+
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+      window.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('focus', syncLatestViews);
+    };
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -133,26 +197,37 @@ export default function Hero() {
             animate="visible"
             className="space-y-6 md:space-y-8"
           >
-            <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center space-x-3 bg-white/5 border border-white/10 w-fit px-4 py-2 rounded-full backdrop-blur-md">
-                <div className="w-2 h-2 rounded-full pulse-green bg-green-500"></div>
-                <span className="text-[10px] uppercase font-bold tracking-[2px] text-slate-300">
+            <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2.5 h-8 px-3.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full pulse-green bg-emerald-400 shrink-0" />
+                <span className="text-[10px] uppercase font-bold tracking-[1.5px] text-slate-300 leading-none">
                   Open to opportunities
                 </span>
               </div>
 
-              {viewCount !== null && (
-                <div className="flex items-center space-x-3 bg-white/5 border border-white/10 w-fit px-4 py-2 rounded-full backdrop-blur-md">
-                  <div className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></div>
-                  <div className="flex items-center space-x-1.5">
-                    <span className="text-cyan-400 font-bold text-sm tracking-tight">
+              {viewCount !== null && viewCount > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.2 }}
+                  className="inline-flex items-center gap-2.5 h-8 px-3.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
+                >
+                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shrink-0" />
+                  <div className="flex items-center gap-1.5 leading-none">
+                    <motion.span
+                      key={viewCount}
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="text-cyan-400 font-bold text-xs leading-none font-mono"
+                    >
                       {viewCount}
-                    </span>
-                    <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">
-                      Views
+                    </motion.span>
+                    <span className="text-slate-400 text-[10px] uppercase font-bold tracking-[1.5px] leading-none">
+                      {viewCount === 1 ? 'View' : 'Views'}
                     </span>
                   </div>
-                </div>
+                </motion.div>
               )}
             </motion.div>
 

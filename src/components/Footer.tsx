@@ -28,9 +28,8 @@ export default function Footer() {
                 </span>
               </div>
             </Link>
-            <p className="text-slate-400 text-sm md:text-lg max-w-md leading-relaxed font-medium">
-              Building scalable web applications that combine clean code with
-              exceptional user experiences.
+            <p className="text-slate-400 text-sm md:text-base max-w-md leading-relaxed font-medium">
+              Specializing in production-grade web applications, scalable backend architectures, and high-performance user interfaces.
             </p>
             <div className="flex items-center justify-center md:justify-start space-x-6">
               {portfolioData.github && (
@@ -58,34 +57,36 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col items-center md:items-end justify-between h-full space-y-7 md:space-y-12">
-            <div className="grid grid-cols-5 gap-x-6 md:gap-x-10 text-[11px] md:text-[10px] uppercase font-black tracking-[2px] md:tracking-[3px] text-slate-500 w-full md:w-auto text-center md:text-right">
-              <a href="#about" className="hover:text-cyan-400 transition-colors hover:scale-110 transition-transform">
+          <div className="lg:col-span-6 flex flex-col items-center md:items-end justify-between h-full space-y-6 md:space-y-10">
+            <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center md:justify-end gap-x-8 gap-y-3 text-xs uppercase font-semibold tracking-[1.5px] text-slate-400">
+              <a href="#about" className="hover:text-cyan-400 transition-colors">
                 About
               </a>
-              <a href="#career" className="hover:text-cyan-400 transition-colors hover:scale-110 transition-transform">
+              <a href="#career" className="hover:text-cyan-400 transition-colors">
                 Career
               </a>
-              <a href="#projects" className="hover:text-cyan-400 transition-colors hover:scale-110 transition-transform">
+              <a href="#projects" className="hover:text-cyan-400 transition-colors">
                 Work
               </a>
-              <a href="#faq" className="hover:text-cyan-400 transition-colors hover:scale-110 transition-transform">
+              <a href="#faq" className="hover:text-cyan-400 transition-colors">
                 FAQ
               </a>
-              <a href="#contact" className="hover:text-cyan-400 transition-colors hover:scale-110 transition-transform">
+              <a href="#contact" className="hover:text-cyan-400 transition-colors">
                 Contact
               </a>
-            </div>
+            </nav>
 
-            <GlassCard className="p-4 md:p-6 !rounded-2xl flex items-center justify-center space-x-4 w-full md:w-auto group transition-all duration-300 hover:border-cyan-500/30">
-              <div className="flex items-center space-x-2 text-slate-400 text-[10px] font-black uppercase tracking-[2px]">
-                <span>Handcrafted with</span>
-                <LuHeart
-                  size={14}
-                  className="text-red-500 fill-red-500 animate-pulse group-hover:scale-125 transition-transform"
-                />
-                <span>by Tausif Ansari</span>
-              </div>
+            <GlassCard className="px-5 py-3 !rounded-full inline-flex items-center justify-center space-x-2.5 w-auto group transition-all duration-300 hover:border-cyan-500/30">
+              <span className="text-slate-400 text-xs font-medium tracking-wide">
+                Handcrafted with
+              </span>
+              <LuHeart
+                size={14}
+                className="text-rose-500 fill-rose-500 animate-pulse group-hover:scale-125 transition-transform shrink-0"
+              />
+              <span className="text-slate-200 text-xs font-semibold tracking-wide">
+                by Tausif Ansari
+              </span>
             </GlassCard>
           </div>
         </div>
